@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "site": {
+    "title": "VibeFeed 云端精选",
+    "description": "VibeFeed 订阅源的定时精选:只放标题、来源、原文链接和我们自己写的一句话简介。",
+    "link": "https://github.com/zhanghaonan777/vibefeed-muse"
+  },
+  "fetch": {
+    "rsshubInstance": "https://rsshub.rssforever.com",
+    "timeoutMs": 15000,
+    "concurrency": 4,
+    "maxItemsPerSource": 30,
+    "userAgent": "VibeFeedCloud/0.1 (RSS reader)",
+    "maxBytes": 5000000,
+    "maxRedirects": 3
+  },
+  "schedule": {
+    "expectedIntervalMinutes": 30,
+    "staleSourceHours": 6,
+    "heartbeatMinutes": 120
+  },
+  "categories": [
+    {
+      "key": "ai",
+      "label": "AI 与模型",
+      "keywords": ["AI", "人工智能", "LLM", "大模型", "GPT", "ChatGPT", "Claude", "Gemini", "OpenAI", "Anthropic", "DeepSeek", "通义", "智能体", "agent", "machine learning", "机器学习", "neural", "transformer", "diffusion", "推理模型"]
+    },
+    {
+      "key": "dev",
+      "label": "开发与开源",
+      "keywords": ["open source", "open-source", "开源", "GitHub", "programming", "编程", "developer", "开发者", "Rust", "Python", "JavaScript", "TypeScript", "Linux", "database", "数据库", "compiler", "编译器", "framework", "框架", "CLI", "SDK", "Show HN"]
+    },
+    {
+      "key": "hardware",
+      "label": "芯片与硬件",
+      "keywords": ["chip", "芯片", "semiconductor", "半导体", "GPU", "CPU", "NVIDIA", "英伟达", "TSMC", "台积电", "quantum", "量子", "battery", "电池", "SpaceX", "rocket", "火箭", "卫星"]
+    },
+    {
+      "key": "business",
+      "label": "公司与商业",
+      "keywords": ["融资", "funding", "IPO", "上市", "收购", "acquisition", "acquire", "财报", "earnings", "营收", "revenue", "估值", "valuation", "裁员", "layoff", "startup", "创业", "投资", "股价"]
+    },
+    {
+      "key": "policy",
+      "label": "安全与政策",
+      "keywords": ["security", "安全", "漏洞", "vulnerability", "CVE", "exploit", "breach", "泄露", "privacy", "隐私", "regulation", "监管", "lawsuit", "诉讼", "antitrust", "反垄断", "法案", "政府"]
+    },
+    {
+      "key": "product",
+      "label": "产品与工具",
+      "keywords": ["iPhone", "Android", "iOS", "macOS", "Windows", "app", "应用", "新品", "评测", "review", "上手", "体验", "工具", "tool", "效率"]
+    },
+    {
+      "key": "general",
+      "label": "综合",
+      "keywords": []
+    }
+  ],
+  "scoring": {
+    "base": 40,
+    "tierPoints": { "T1": 10, "T2": 0, "T3": -10 },
+    "recency": [
+      { "maxHours": 6, "points": 25 },
+      { "maxHours": 24, "points": 15 },
+      { "maxHours": 72, "points": 5 }
+    ],
+    "rank": [
+      { "maxRank": 3, "points": 12 },
+      { "maxRank": 10, "points": 6 },
+      { "maxRank": 20, "points": 3 }
+    ],
+    "multiSource": { "perExtraSource": 8, "cap": 16 },
+    "topics": [
+      { "label": "AI", "keywords": ["AI", "人工智能", "LLM", "大模型", "GPT", "ChatGPT", "Claude", "Gemini", "OpenAI", "Anthropic", "DeepSeek", "智能体", "agent", "agents"], "points": 6 },
+      { "label": "开源", "keywords": ["open source", "open-source", "开源", "GitHub"], "points": 5 },
+      { "label": "开发", "keywords": ["developer", "开发者", "programming", "编程", "compiler", "编译器", "database", "数据库", "Rust", "TypeScript", "Python", "CLI", "SDK"], "points": 4 },
+      { "label": "安全", "keywords": ["security", "安全", "漏洞", "vulnerability", "CVE", "exploit", "breach", "泄露"], "points": 4 },
+      { "label": "芯片", "keywords": ["chip", "chips", "芯片", "GPU", "semiconductor", "半导体", "NVIDIA", "英伟达"], "points": 3 },
+      { "label": "新发布", "keywords": ["launch", "launches", "released", "releases", "发布", "推出", "上线"], "points": 3 }
+    ],
+    "topicCap": 15,
+    "noise": {
+      "label": "促销/广告",
+      "keywords": ["抽奖", "促销", "优惠券", "折扣", "广告", "赞助", "sponsored", "giveaway", "deals", "coupon", "限时", "秒杀", "黑五", "black friday", "到手价"],
+      "points": -8,
+      "floor": -16
+    }
+  },
+  "merge": { "windowHours": 72, "minTitleLength": 10 },
+  "picks": { "count": 20, "windowHours": 48, "minScore": 55, "perSourceMax": 5 },
+  "hot": { "count": 20, "windowHours": 72, "decayPerDay": 0.8 },
+  "output": { "retentionDays": 90, "feedCount": 20, "dailyTop": 10, "sectionMax": 30 },
+  "checks": { "pickDropRatio": 0.5, "minPicksForDropCheck": 10, "futureToleranceMinutes": 60, "maxFileBytes": 1900000 },
+  "ai": { "pendingLimit": 40, "zhTitleMax": 60, "oneLinerMin": 8, "oneLinerMax": 80, "reasonMax": 60, "excerptMax": 300 },
+  "sources": [
+    {
+      "id": "default-hn",
+      "name": "Hacker News",
+      "rsshubRoute": "/hackernews/best",
+      "favicon": "https://news.ycombinator.com/favicon.ico",
+      "tier": "T2",
+      "category": "dev",
+      "group": "hackernews",
+      "ranked": true,
+      "timeoutMs": 20000
+    },
+    {
+      "id": "default-gh",
+      "name": "GitHub Trending",
+      "rsshubRoute": "/github/trending/daily/any",
+      "favicon": "https://github.com/favicon.ico",
+      "tier": "T2",
+      "category": "dev",
+      "group": "github-trending",
+      "ranked": true,
+      "timeoutMs": 20000
+    },
+    {
+      "id": "default-36kr",
+      "name": "36氪快讯",
+      "rsshubRoute": "/36kr/newsflashes",
+      "favicon": "https://36kr.com/favicon.ico",
+      "tier": "T2",
+      "category": "business",
+      "timeoutMs": 20000
+    },
+    {
+      "id": "hnrss-best",
+      "name": "Hacker News 精选",
+      "feedUrl": "https://hnrss.org/best",
+      "favicon": "https://news.ycombinator.com/favicon.ico",
+      "tier": "T2",
+      "category": "dev",
+      "group": "hackernews",
+      "ranked": true
+    },
+    {
+      "id": "gh-trending-rss",
+      "name": "GitHub 趋势日榜",
+      "feedUrl": "https://mshibanami.github.io/GitHubTrendingRSS/daily/all.xml",
+      "favicon": "https://github.com/favicon.ico",
+      "tier": "T2",
+      "category": "dev",
+      "group": "github-trending",
+      "ranked": true,
+      "timeoutMs": 20000
+    },
+    {
+      "id": "github-blog",
+      "name": "GitHub Blog",
+      "feedUrl": "https://github.blog/feed/",
+      "favicon": "https://favicon.im/github.blog",
+      "tier": "T1",
+      "category": "dev"
+    },
+    {
+      "id": "sspai",
+      "name": "少数派",
+      "feedUrl": "https://sspai.com/feed",
+      "favicon": "https://favicon.im/sspai.com",
+      "tier": "T2",
+      "category": "product"
+    },
+    {
+      "id": "solidot",
+      "name": "Solidot",
+      "feedUrl": "https://www.solidot.org/index.rss",
+      "favicon": "https://favicon.im/www.solidot.org",
+      "tier": "T2",
+      "category": "general"
+    },
+    {
+      "id": "ithome",
+      "name": "IT之家",
+      "feedUrl": "https://www.ithome.com/rss/",
+      "favicon": "https://favicon.im/www.ithome.com",
+      "tier": "T3",
+      "category": "product"
+    },
+    {
+      "id": "theverge",
+      "name": "The Verge",
+      "feedUrl": "https://www.theverge.com/rss/index.xml",
+      "favicon": "https://favicon.im/www.theverge.com",
+      "tier": "T2",
+      "category": "product"
+    }
+  ]
+}

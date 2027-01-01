@@ -1,8 +1,12 @@
-# VibeFeed Muse 插件 · v0.1.0
+# VibeFeed Muse 插件 · v0.1.1
 
 让 Muse 在个人云电脑上定时查看 VibeFeed 待办，空闲时更新已订阅的网站。本文是插件的安装说明。创建、试跑和启用定时 hook 需要 Muse 环境提供相应工具和权限，安装器不会代为操作。
 
 **从这里开始**　先在 VibeFeed 的设置里点「连接 Muse」，再把 App 生成的整段说明私发给自己的 Muse。仅访问这个公开仓库无法连接个人空间。
+
+## 从 v0.1.0 更新
+
+已配对的设备可保留原连接。请先取得主人授权及独立提供的新版 SHA-256，确认唯一启用的 hook 指向同一安装目录，旧版 plugin.mjs 与原发布包一致。按下文下载并核对 v0.1.1 的 install.mjs，更新时跳过 install 命令。保留旧程序备份，将核对过的 install.mjs 以 0600 权限写入同目录的新临时文件，再原子替换 plugin.mjs。其他文件和配对信息保持原样。等自动检查和一条真实任务回传，失败时换回原程序。遇到版本或目录不符就停止。
 
 ## 1. 核对邀请
 
@@ -22,7 +26,7 @@
   cd "$work"
   status="$(curl -q --proto '=https' --max-redirs 0 --max-time 60 -fsS \
     -o install.mjs -w '%{http_code}' \
-    'https://raw.githubusercontent.com/zhanghaonan777/vibefeed-muse/v0.1.0/install.mjs')"
+    'https://raw.githubusercontent.com/zhanghaonan777/vibefeed-muse/v0.1.1/install.mjs')"
   [[ "$status" == 200 ]] || exit 1
   actual="$(node -e 'process.stdout.write(require("node:crypto").createHash("sha256").update(require("node:fs").readFileSync("install.mjs")).digest("hex"))')"
   [[ "$actual" == "$APP_SHA256" ]] || { echo '摘要不符，已停止安装' >&2; exit 1; }

@@ -1,7 +1,7 @@
 // 构建工具在末尾加入 main(payload)。安装和定时运行共用同一个单文件。
 import { spawnSync } from 'node:child_process';
 import { createHash, createHmac, randomBytes } from 'node:crypto';
-import { lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmdirSync, writeFileSync } from 'node:fs';
+import { closeSync, constants, fchmodSync, fstatSync, lstatSync, mkdirSync, openSync, readFileSync, readdirSync, realpathSync, rmdirSync, writeFileSync } from 'node:fs';
 import http from 'node:http';
 import https from 'node:https';
 import { dirname, isAbsolute, join } from 'node:path';
@@ -164,6 +164,22 @@ function verify(dir, files) {
   }
 }
 
+// Muse 的编辑器可能在私有目录内以 0660 创建回复。仅收紧自己的单链接普通文件。
+function restrictReply(path) {
+  const st = lstatSync(path);
+  if ((st.mode & 0o7777) !== 0o660) return;
+  requireThat(st.isFile() && st.uid === process.getuid() && st.nlink === 1);
+  const fd = openSync(path, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
+  try {
+    const file = fstatSync(fd);
+    requireThat(file.dev === st.dev && file.ino === st.ino && file.uid === st.uid && file.nlink === 1 &&
+      file.isFile() && (file.mode & 0o7777) === 0o660);
+    fchmodSync(fd, 0o600);
+  } finally {
+    closeSync(fd);
+  }
+}
+
 function checkTree(dir) {
   privatePath(dir, true);
   for (const sub of directories) privatePath(join(dir, sub), true);
@@ -171,6 +187,7 @@ function checkTree(dir) {
     for (const name of readdirSync(join(dir, sub))) {
       // Muse 可能按默认 0644 写回复。上层目录仍必须是私有的。
       const reply = sub === 'state/tasks' && name === 'reply.json';
+      if (reply) restrictReply(join(dir, sub, name));
       privatePath(join(dir, sub, name), false, reply ? 0o044 : 0);
     }
   }
